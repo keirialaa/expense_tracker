@@ -1,7 +1,7 @@
 import argparse
+import datetime as dt 
 import sys
 from expenses import Expense, Expense_Manager 
-from utils import validate_input, parse_input
 
 VALID_COMMANDS = ["add", "update", "delete", "list", "summary"]
 
@@ -42,5 +42,27 @@ elif args.command == "delete":
     if args.id <= 0:
         parser.error("The --id must be a positive integer.")
 
+manager = Expense_Manager()
+
+# Get current date 
+current_date = dt.datetime.now().date()
+
+command = args.command
+
+# Add expense
+if command == "add":
+    manager.add_expense(current_date, args.description, args.amount)
+
+# Update expense
+elif command == "update":
+    manager.update_expense(args.id, args.description, args.amount)
+
+# Delete expense
+elif command == "delete":
+    manager.delete_expense(args.id)
+
+# Summary 
+
+# Export 
 
 

@@ -9,14 +9,24 @@ class Expense:
 class Expense_Manager:
     def __init__(self, expenses=None):
         self.expenses = expenses if expenses else []
+
+
+    def _get_next_id(self):
+        """
+        Helper to calculate the next ID.
+        """
+        if not self.expenses:
+            return 1
+        return self.expenses[-1].id + 1
     
-    def add_expense(self):
+
+    def add_expense(self, date, description, amount):
+        pass 
+
+    def update_expense(self, e_id, description, amount):
         pass
 
-    def update_expense(self):
-        pass
-
-    def delete_expense(self):
+    def delete_expense(self, e_id):
         pass
 
     def summary(self):
