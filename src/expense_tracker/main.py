@@ -1,7 +1,6 @@
 import argparse
 import datetime as dt 
-import sys
-from expenses import Expense, Expense_Manager 
+from expenses import Expense_Manager 
 
 VALID_COMMANDS = ["add", "update", "delete", "list", "summary"]
 
@@ -61,8 +60,12 @@ elif command == "update":
 elif command == "delete":
     manager.delete_expense(args.id)
 
-# Summary 
+# List
+elif command == "list":
+    manager.list()
 
-# Export 
+# Summary 
+elif command == "summary":
+    manager.summary(args.month)
 
 
